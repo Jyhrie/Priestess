@@ -25,11 +25,13 @@ import java.util.function.BooleanSupplier;
  * <p>The bounds are vanilla's own limits for each attribute, so nothing configured is silently
  * clamped later: {@code AttributeInstance.calculateValue} ends by passing the total through
  * {@code Attribute.sanitizeValue}, so a value past the ceiling is not a bigger number but an
- * invisible one. Movement speed is the exception — vanilla allows 1024, which is a teleport.
+ * invisible one. Two exceptions. Movement speed's own limit is 1024, which is a teleport, so
+ * the bound here is far below it. Max health goes the other way: {@link AttributeCeiling} lifts
+ * vanilla's own ceiling, and this bound follows it up.
  */
 public final class Stats {
 
-    static final double MAX_HEALTH_LIMIT = 1024.0;
+    static final double MAX_HEALTH_LIMIT = AttributeCeiling.MAX_HEALTH;
     static final double SPEED_LIMIT = 2.0;
     static final double DAMAGE_LIMIT = 2048.0;
     static final double RANGE_LIMIT = 2048.0;
@@ -40,8 +42,9 @@ public final class Stats {
     static final String[] ATTRIBUTE_KEYS = {
             "Each table below takes the same six keys:",
             "",
-            "  maxHealth            in half-hearts. A player is 20. Vanilla caps this at 1024,",
-            "                       and the cap is real — a larger number is silently clamped.",
+            "  maxHealth            in half-hearts. A player is 20. Vanilla caps this at 1024;",
+            "                       this mod raises the cap to 10240. The cap is real either",
+            "                       way — a larger number is silently clamped.",
             "  movementSpeed        0.23 is a zombie, 0.25 a skeleton, 0.3 is brisk, and a",
             "                       sprinting player outruns about 0.33. Zero means it does not",
             "                       move at all.",

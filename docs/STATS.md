@@ -112,6 +112,17 @@ read `attackDamage`.
 The bounds are vanilla's own limits for each attribute — armour caps at 30, knockback resistance
 at 1 — so nothing you set here can be silently clamped later by the attribute itself.
 
+`maxHealth` is the one bound that is *not* vanilla's. Vanilla stops at 1024 half-hearts, which is
+512 hearts and less than a late boss wants; `config/AttributeCeiling.java` lifts the attribute's
+own ceiling to **10240** from the mod constructor, and the config bound follows it up. It works by
+opening `RangedAttribute.maxValue` through `META-INF/accesstransformer.cfg` — the only access
+transformer in the mod. The lift applies to *every* entity including the player, but it changes no
+default: nothing gains health, it only stops being clamped on the way up.
+
+Both sides need it, and both have it, because the client sanitises the attribute value it is sent.
+A vanilla client on a server running this would see health capped at 1024 while the server counted
+the real number — but such a client cannot connect anyway, since the mod is required on both.
+
 ---
 
 ## Why nothing reads the config where the numbers are declared

@@ -1,5 +1,6 @@
 package com.jyhrie.priestess;
 
+import com.jyhrie.priestess.config.AttributeCeiling;
 import com.jyhrie.priestess.config.BossStats;
 import com.jyhrie.priestess.config.MinibossStats;
 import com.jyhrie.priestess.config.MobStats;
@@ -56,6 +57,10 @@ public class Priestess {
 
     public Priestess() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        // Before ModEntities, which is where the attribute suppliers that would be clamped by
+        // the old ceiling get built.
+        AttributeCeiling.raise();
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);

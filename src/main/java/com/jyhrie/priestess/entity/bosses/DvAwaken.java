@@ -56,7 +56,7 @@ public class DvAwaken extends BossMonster implements GeoEntity {
     /** Defaults only; {@code EntityStats} overwrites all six from {@code BossStats} on join. */
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 300.0)
+                .add(Attributes.MAX_HEALTH, 5000.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.0)
                 // Zero until there is an attack to give it. A boss that chips you by being
                 // stood in is a boss with an attack nobody designed.

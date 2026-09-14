@@ -166,6 +166,17 @@ placement.
   Prefer a clear name or a short method over a comment explaining an unclear one. When editing
   a file that is already bloated with comments, deleting the dead weight around your change is
   welcome.
+- There is **one access transformer**, `src/main/resources/META-INF/accesstransformer.cfg`, wired
+  up by `accessTransformer` in `build.gradle`. It opens `RangedAttribute.maxValue` so
+  `config/AttributeCeiling.java` can raise vanilla's 1024 cap on `MAX_HEALTH` to 10240; that call
+  sits first in the `Priestess` constructor because attribute suppliers clamp as they are built.
+  AT entries are **SRG names** (`f_22308_`), not the official names the code compiles against, and
+  editing the file makes ForgeGradle re-patch Minecraft on the next build — slow, but automatic.
+  Declaring an AT also moves the patched Minecraft out of the shared Gradle cache into
+  **`build/fg_cache/`**, under a coordinate suffixed with the AT's hash
+  (`forge:1.20.1-47.4.10_mapped_official_1.20.1_at_<sha1>`). So `./gradlew clean` throws away
+  Minecraft itself, and IntelliJ needs a Gradle re-sync afterwards or its Dependencies node goes
+  red pointing at a jar that no longer exists.
 - GeckoLib is `implementation` + `fg.deobf()`, and dev runs remap its mixin refmap via two
   properties in `build.gradle` — without them the client dies before the main menu. Curios ships
   mixins too and relies on those same two properties; it compiles against its slim `:api`

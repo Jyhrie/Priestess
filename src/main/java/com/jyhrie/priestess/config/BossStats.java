@@ -34,7 +34,7 @@ public final class BossStats {
         builder.comment("Awaken — Dorothy's Vision. A skeleton on purpose: it hangs in the air,",
                         "watches you, and has no attack at all yet. Hence the two zeroes.")
                .push("dv_awaken");
-        DV_AWAKEN = block(builder, 300.0, 0.0, 0.0, 48.0, 8.0, 1.0);
+        DV_AWAKEN = block(builder, 5000.0, 0.0, 0.0, 48.0, 8.0, 1.0);
         builder.pop();
 
         builder.comment("Jesselton Williams — Mansfield Break. Two phases off one beam: below",
