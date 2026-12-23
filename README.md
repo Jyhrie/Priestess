@@ -165,6 +165,7 @@ src/main/resources/                 ← hand-authored assets (safe to edit)
 tools/generate_terra_map.py         regenerates regions + elevation from a layout
 tools/generate_relief_map.py        first draft of relief.png, from regions.png
 tools/generate_placeholder_art.py   placeholder mob, item, plant and slot-icon textures
+tools/fetch_material_art.py         downloads the Material icons from arknights.wiki.gg
 tools/generate_placeholder_models.py  placeholder .geo.json, with UVs packed automatically
 tools/generate_placeholder_dungeons.py  the three dungeon .nbt files
 docs/WORLDGEN.md                    the map, terrain, biomes and surface rules
@@ -218,6 +219,29 @@ src/generated/resources/            ← GENERATED, do not edit
 
 It appears in the Priestess creative tab automatically — the tab iterates
 `ModItems.ITEMS`, so there is no list to keep in sync.
+
+### Adding a material
+
+The Arknights upgrade and trading materials are not written out one by one. `item/Material.java`
+holds one enum constant per material — display name and rarity — and everything else iterates
+it: `ModItems.register` creates the items, `ModItemModelProvider` and `ModLanguageProvider` walk
+`Material.values()`, and the creative tab picks them up with the rest of `ModItems.ITEMS`.
+
+So a new material is **one line in the enum**, then:
+
+```bash
+python tools/fetch_material_art.py   # pulls its icon from the wiki
+./gradlew runData
+```
+
+The fetcher reads the enum too, looks each display name up as `File:<name>.png`, and trims and
+centres the result on a transparent 64×64 canvas — the wiki's icons are not square, and
+Minecraft reads a non-square item sprite as an animation strip and refuses to load it. If the
+wiki file is named something other than the display name, add it to `TITLE_OVERRIDES`. A
+material the wiki does not have at all gets reported by name instead; draw it a glyph in
+`tools/generate_placeholder_art.py` like `OROBERYL` and `ORIGEOMETRY`.
+
+Registry id is the constant name lowercased, so `RMA70_12` is `priestess:rma70_12`.
 
 ---
 

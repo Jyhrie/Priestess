@@ -580,6 +580,47 @@ MODULE = [
     "                ",
 ]
 
+# A cut gem seen face-on. Oroberyl and Origeometry are the two Materials with no icon on
+# arknights.wiki.gg, so they are the only ones drawn here — every other material would be
+# clobbered by a re-run. See fetch_material_art.py.
+OROBERYL = [
+    "                ",
+    "                ",
+    "      ####      ",
+    "     #....#     ",
+    "    #......#    ",
+    "   #........#   ",
+    "   #.#....#.#   ",
+    "   #..#..#..#   ",
+    "   #...##...#   ",
+    "   #..#..#..#   ",
+    "   #.#....#.#   ",
+    "   #........#   ",
+    "    #......#    ",
+    "     #....#     ",
+    "      ####      ",
+    "                ",
+]
+
+ORIGEOMETRY = [
+    "                ",
+    "  ############  ",
+    "  #..........#  ",
+    "  #....##....#  ",
+    "  #...#..#...#  ",
+    "  #..#....#..#  ",
+    "  #.#......#.#  ",
+    "  ##........##  ",
+    "  ##........##  ",
+    "  #.#......#.#  ",
+    "  #..#....#..#  ",
+    "  #...#..#...#  ",
+    "  #....##....#  ",
+    "  #..........#  ",
+    "  ############  ",
+    "                ",
+]
+
 ITEMS = [
     # name,                            base,               accent,              seed, glyph
     ("mansfield_master_key",           (0x4A, 0x42, 0x38), (0xD8, 0xC0, 0x78), 201, KEY),
@@ -593,6 +634,8 @@ ITEMS = [
     # tile itself, drawn flat, so that one needs no sprite of its own.
     ("whiteflower_petals",             (0xE8, 0xEA, 0xE4), (0xB8, 0xC4, 0xAE), 208, PETAL_HANDFUL),
     ("template",                       (0x2A, 0x33, 0x3A), (0x7A, 0xC8, 0xB4), 209, MODULE),
+    ("oroberyl",                       (0x1C, 0x3A, 0x34), (0x6F, 0xE8, 0xB8), 210, OROBERYL),
+    ("origeometry",                    (0x20, 0x1C, 0x34), (0xA8, 0x90, 0xF0), 211, ORIGEOMETRY),
 ]
 
 # ── Big weapons ───────────────────────────────────────────────────────────────

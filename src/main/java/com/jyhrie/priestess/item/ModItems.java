@@ -138,6 +138,8 @@ public class ModItems {
                     () -> new ForgeSpawnEggItem(ModEntities.DV_AWAKEN, 0xE0E4EC, 0x3A6FD8, new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
+        // Adds one item per Material into ITEMS above, so it has to run before the bus does.
+        Material.registerAll();
         ITEMS.register(eventBus);
     }
 }

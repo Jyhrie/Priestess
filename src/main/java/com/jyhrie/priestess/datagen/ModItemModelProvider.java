@@ -1,6 +1,7 @@
 package com.jyhrie.priestess.datagen;
 
 import com.jyhrie.priestess.Priestess;
+import com.jyhrie.priestess.item.Material;
 import com.jyhrie.priestess.item.ModItems;
 import com.jyhrie.priestess.weapons.ModWeapons;
 import com.jyhrie.priestess.weapons.item.TemplateWeaponItem;
@@ -32,6 +33,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CORRUPTED_NEURAL_SHARD.get());
         basicItem(ModItems.MEDIUM.get());
         basicItem(ModItems.DREAMLAND.get());
+
+        for (Material material : Material.values()) {
+            basicItem(material.item());
+        }
 
         // Curios draws the worn item from this same model, so there is nothing extra for it.
         basicItem(ModItems.TEMPLATE.get());

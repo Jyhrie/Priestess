@@ -148,6 +148,21 @@ wraps this). Registering the item is not enough: without the `ModItemTagsProvide
 equippable nowhere, and without `ModCuriosDataProvider` the slot never appears in the GUI.
 Neither omission logs anything. See `docs/CURIOS.md`.
 
+**`Material.java` is one enum standing in for sixty-three items.** The Arknights upgrade
+tiers and the trading goods are enum constants carrying a display name and a rarity, and
+nothing lists them a second time: `ModItems.register` calls `Material.registerAll()`
+before handing `ITEMS` to the bus, and both `ModItemModelProvider` and `ModLanguageProvider` walk
+`Material.values()`. Registry id is the constant name lowercased. They have no recipes, drops
+or uses yet — they exist so the recipes that will can name real items.
+
+Their icons are the **only art in the mod that is neither hand-drawn nor generated**:
+`tools/fetch_material_art.py` reads the enum, pulls each one from arknights.wiki.gg, and trims
+it onto a transparent 64×64 canvas. The squaring is load-bearing — the wiki's icons are not
+square and Minecraft reads a non-square item sprite as an animation strip. Because these are
+real art they must **stay out of `generate_placeholder_art.py`**, or a re-run overwrites them.
+The exception is a material the wiki has no file for — `Oroberyl` and `Origeometry` are not
+Arknights items — which the fetcher reports and which then does get a placeholder glyph.
+
 **Content is scaffolding.** Mobs use placeholder cube models, dungeons are Python-generated
 (`tools/`), and **nothing spawns naturally** — everything is reached via spawn egg or structure
 placement.

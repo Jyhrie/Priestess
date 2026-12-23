@@ -3,6 +3,7 @@ package com.jyhrie.priestess.datagen;
 import com.jyhrie.priestess.Priestess;
 import com.jyhrie.priestess.block.ModBlocks;
 import com.jyhrie.priestess.entity.ModEntities;
+import com.jyhrie.priestess.item.Material;
 import com.jyhrie.priestess.item.ModItems;
 import com.jyhrie.priestess.weapons.ModWeapons;
 import net.minecraft.data.PackOutput;
@@ -61,6 +62,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModItems.MEDIUM.get(), "Medium");
         add(ModItems.DREAMLAND.get(), "Dreamland");
         add(ModItems.TEMPLATE.get(), "Template");
+
+        for (Material material : Material.values()) {
+            add(material.item(), material.displayName());
+        }
 
         // Curios ships these two keys for its own slot types but cannot know about ours, and
         // missing either shows the raw key on screen. Both live in the curios namespace, like

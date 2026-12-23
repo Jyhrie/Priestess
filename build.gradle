@@ -235,10 +235,16 @@ tasks.named('jar', Jar).configure {
 //     dependsOn 'reobfJar'
 // }
 
-// Example configuration to allow publishing using the maven-publish plugin
+// Consumed as a mod dependency by Origin Gregtech (../OriginGT), which resolves it from the local
+// maven cache. Run `gradlew build publishToMavenLocal` here after any change OriginGT needs to
+// compile or run against. No remote maven or CurseForge upload is involved.
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
+            // artifactId defaults to the project directory name, which is still "TerraFoundation"
+            // from before the mod was renamed. Pin it to the mod id so the coordinate is the
+            // lowercase com.jyhrie.priestess:priestess that consumers actually declare.
+            artifactId = mod_id
             artifact jar
         }
     }
@@ -247,6 +253,13 @@ publishing {
             url "file://${project.projectDir}/mcmodsrepo"
         }
     }
+}
+
+// 'jar' is only finalizedBy 'reobfJar', and a finalizer is not guaranteed to run before tasks that
+// merely depend on the finalized task. Depend on it explicitly so every publication carries the
+// SRG-mapped jar: consumers remap it back themselves, and would corrupt names given a dev jar.
+tasks.withType(AbstractPublishToMaven).configureEach {
+    dependsOn 'reobfJar'
 }
 
 tasks.withType(JavaCompile).configureEach {
